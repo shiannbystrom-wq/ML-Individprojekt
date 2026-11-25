@@ -1,0 +1,37 @@
+{
+  "satisfaction_by_cat": {
+    "Gender": {
+      "Female": 0.4274,
+      "Male": 0.4395
+    },
+    "Customer Type": {
+      "Loyal Customer": 0.4773,
+      "disloyal Customer": 0.2367
+    },
+    "Type of Travel": {
+      "Business travel": 0.5826,
+      "Personal Travel": 0.1017
+    },
+    "Class": {
+      "Business": 0.6943,
+      "Eco": 0.1861,
+      "Eco Plus": 0.2461
+    }
+  },
+  "rating_diff": {
+    "Departure/Arrival time convenient": -0.1588,
+    "Gate location": 0.0018,
+    "Ease of Online booking": 0.4847,
+    "Food and drink": 0.5633,
+    "Inflight service": 0.5806,
+    "Baggage handling": 0.5904,
+    "Checkin service": 0.6031,
+    "Inflight wifi service": 0.7617,
+    "Cleanliness": 0.8082,
+    "Leg room service": 0.8313,
+    "On-board service": 0.8382,
+    "Seat comfort": 0.9302,
+    "Inflight entertainment": 1.0708,
+    "Online boarding": 1.3713
+  }
+}

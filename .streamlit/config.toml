@@ -1,0 +1,12 @@
+# Färgtema för Streamlit-appen (marinblått och guld)
+[theme]
+base = "dark"
+primaryColor = "#C9A54C"
+backgroundColor = "#050A14"
+secondaryBackgroundColor = "#0B1424"
+textColor = "#F3EDE2"
+font = "sans serif"
+baseFontSize = 17
+
+[client]
+toolbarMode = "minimal"

@@ -1,0 +1,120 @@
+{
+  "best_model": "LightGBM (optimerad)",
+  "model_files": {
+    "LightGBM (optimerad)": "model_lightgbm__optimerad.joblib",
+    "XGBoost": "model_xgboost.joblib",
+    "HistGradientBoosting": "model_histgradientboosting.joblib",
+    "Logistisk regression": "model_logistisk_regression.joblib",
+    "Beslutsträd": "model_beslutstrad.joblib"
+  },
+  "num_cols": [
+    "Age",
+    "Flight Distance",
+    "Departure Delay in Minutes",
+    "Arrival Delay in Minutes",
+    "Inflight wifi service",
+    "Departure/Arrival time convenient",
+    "Ease of Online booking",
+    "Gate location",
+    "Food and drink",
+    "Online boarding",
+    "Seat comfort",
+    "Inflight entertainment",
+    "On-board service",
+    "Leg room service",
+    "Baggage handling",
+    "Checkin service",
+    "Inflight service",
+    "Cleanliness"
+  ],
+  "cat_cols": [
+    "Gender",
+    "Customer Type",
+    "Type of Travel",
+    "Class"
+  ],
+  "rating_cols": [
+    "Inflight wifi service",
+    "Departure/Arrival time convenient",
+    "Ease of Online booking",
+    "Gate location",
+    "Food and drink",
+    "Online boarding",
+    "Seat comfort",
+    "Inflight entertainment",
+    "On-board service",
+    "Leg room service",
+    "Baggage handling",
+    "Checkin service",
+    "Inflight service",
+    "Cleanliness"
+  ],
+  "feature_order": [
+    "Gender",
+    "Customer Type",
+    "Age",
+    "Type of Travel",
+    "Class",
+    "Flight Distance",
+    "Inflight wifi service",
+    "Departure/Arrival time convenient",
+    "Ease of Online booking",
+    "Gate location",
+    "Food and drink",
+    "Online boarding",
+    "Seat comfort",
+    "Inflight entertainment",
+    "On-board service",
+    "Leg room service",
+    "Baggage handling",
+    "Checkin service",
+    "Inflight service",
+    "Cleanliness",
+    "Departure Delay in Minutes",
+    "Arrival Delay in Minutes"
+  ],
+  "categories": {
+    "Gender": [
+      "Female",
+      "Male"
+    ],
+    "Customer Type": [
+      "Loyal Customer",
+      "disloyal Customer"
+    ],
+    "Type of Travel": [
+      "Business travel",
+      "Personal Travel"
+    ],
+    "Class": [
+      "Business",
+      "Eco",
+      "Eco Plus"
+    ]
+  },
+  "ranges": {
+    "Age": [
+      7.0,
+      85.0,
+      40.0
+    ],
+    "Flight Distance": [
+      31.0,
+      4983.0,
+      843.0
+    ],
+    "Departure Delay in Minutes": [
+      0.0,
+      1592.0,
+      0.0
+    ],
+    "Arrival Delay in Minutes": [
+      0.0,
+      1584.0,
+      0.0
+    ]
+  },
+  "n_train": 103904,
+  "n_test": 25976,
+  "class_balance": 0.43333269171542965
+}
