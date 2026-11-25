@@ -61,17 +61,17 @@ st.markdown(f"""
 
 /* Grundtext: större och lättläst */
 html, body, .stMarkdown, p, li, label {{ font-family: 'Segoe UI', Arial, Helvetica, sans-serif; }}
-.stMarkdown p, .stMarkdown li {{ font-size: 1.12rem; line-height: 1.65; }}
-[data-testid="stCaptionContainer"] p {{ font-size: 1rem !important; color: {MUTED} !important; }}
-[data-testid="stWidgetLabel"] p {{ font-size: 1.05rem !important; }}
+.stMarkdown p, .stMarkdown li {{ font-size: 1rem; line-height: 1.6; }}
+[data-testid="stCaptionContainer"] p {{ font-size: .875rem !important; color: {MUTED} !important; }}
+[data-testid="stWidgetLabel"] p {{ font-size: .9rem !important; }}
 
 /* Rubriker i elegant serif-typsnitt */
 h1, h2, h3, h4, h5 {{ font-family: Georgia, 'Times New Roman', serif !important;
                      color: {IVORY} !important; letter-spacing: 0.3px; }}
-h1 {{ font-size: 3.1rem !important; font-weight: 600 !important; }}
-h2 {{ font-size: 2.1rem !important; font-weight: 600 !important; }}
-h3 {{ font-size: 1.7rem !important; }}
-h4 {{ font-size: 1.45rem !important; color: {CHAMPAGNE} !important; }}
+h1 {{ font-size: 2.3rem !important; font-weight: 600 !important; }}
+h2 {{ font-size: 1.6rem !important; font-weight: 600 !important; }}
+h3 {{ font-size: 1.3rem !important; }}
+h4 {{ font-size: 1.15rem !important; color: {CHAMPAGNE} !important; }}
 
 /* Sidans bakgrund med en svag ljusare ton uppifrån */
 .stApp {{ background: radial-gradient(ellipse at top, #0D1B33 0%, {NAVY} 60%); }}
@@ -83,13 +83,13 @@ h4 {{ font-size: 1.45rem !important; color: {CHAMPAGNE} !important; }}
 /* Vald sida i menyn markeras med guld text */
 [data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) p {{ color: {TEAL} !important;
     font-weight: 700; }}
-[data-testid="stSidebar"] label p {{ font-size: 1.08rem !important; }}
-.brand {{ font-family: Georgia, 'Times New Roman', serif; font-size: 2rem; color: {GOLD};
-          letter-spacing: 2px; line-height: 1.1; margin-bottom: .3rem; }}
-.brand-sub {{ font-size: .78rem; letter-spacing: 3px; text-transform: uppercase; color: {MUTED}; }}
+[data-testid="stSidebar"] label p {{ font-size: .92rem !important; }}
+.brand {{ font-family: Georgia, 'Times New Roman', serif; font-size: 1.5rem; color: {GOLD};
+          letter-spacing: 1.5px; line-height: 1.1; margin-bottom: .3rem; }}
+.brand-sub {{ font-size: .68rem; letter-spacing: 2px; text-transform: uppercase; color: {MUTED}; }}
 
 /* Liten guldtext ovanför rubriken ("STEG 02 AV 08") */
-.eyebrow {{ font-size: .85rem; letter-spacing: 3px; text-transform: uppercase; color: {GOLD};
+.eyebrow {{ font-size: .75rem; letter-spacing: 2.5px; text-transform: uppercase; color: {GOLD};
             margin-bottom: -.4rem; }}
 .gold-rule {{ height: 1px; background: linear-gradient(90deg, {GOLD}, transparent);
               margin: .4rem 0 1.4rem 0; border: none; }}
@@ -97,10 +97,10 @@ h4 {{ font-size: 1.45rem !important; color: {CHAMPAGNE} !important; }}
 /* Nyckeltal som kort med guldkant upptill */
 [data-testid="stMetric"] {{ background: {NAVY_LIGHT}; border: 1px solid rgba(201,165,76,.25);
     border-top: 3px solid {GOLD}; border-radius: 6px; padding: 1rem 1.2rem; }}
-[data-testid="stMetricLabel"] p {{ font-size: .9rem !important; letter-spacing: 1.5px;
+[data-testid="stMetricLabel"] p {{ font-size: .78rem !important; letter-spacing: 1.5px;
     text-transform: uppercase; color: {MUTED} !important; }}
 [data-testid="stMetricValue"] {{ font-family: Georgia, 'Times New Roman', serif;
-    font-size: 2.6rem !important; color: {IVORY}; }}
+    font-size: 1.9rem !important; color: {IVORY}; }}
 
 /* Kort med ram */
 [data-testid="stVerticalBlockBorderWrapper"] {{ border-color: rgba(201,165,76,.3) !important;
@@ -108,20 +108,20 @@ h4 {{ font-size: 1.45rem !important; color: {CHAMPAGNE} !important; }}
 
 /* Knappar */
 .stButton button, .stFormSubmitButton button {{ border-radius: 2px; letter-spacing: 1.5px;
-    text-transform: uppercase; font-size: .9rem; padding: .6rem 1rem; border: 1px solid {TEAL}; }}
+    text-transform: uppercase; font-size: .8rem; padding: .5rem .9rem; border: 1px solid {TEAL}; }}
 .stButton button[kind="primary"], .stFormSubmitButton button {{ background: {TEAL}; color: {NAVY};
     font-weight: 700; }}
 .stButton button[kind="secondary"] {{ background: transparent; color: {CHAMPAGNE}; }}
 
 /* Utfällbara sektioner och flikar */
-[data-testid="stExpander"] summary p {{ font-size: 1.1rem; color: {CHAMPAGNE}; }}
-.stTabs [data-baseweb="tab"] p {{ font-size: 1.05rem; }}
+[data-testid="stExpander"] summary p {{ font-size: 1rem; color: {CHAMPAGNE}; }}
+.stTabs [data-baseweb="tab"] p {{ font-size: .95rem; }}
 
 /* Resultatkort på prediktionssidan */
 .verdict {{ border: 1px solid {GOLD}; border-radius: 8px; padding: 1.4rem 1.8rem;
             background: {NAVY_LIGHT}; }}
 .verdict .label {{ font-size: .85rem; letter-spacing: 3px; text-transform: uppercase; color: {MUTED}; }}
-.verdict .value {{ font-family: Georgia, 'Times New Roman', serif; font-size: 2.6rem; color: var(--vcolor); }}
+.verdict .value {{ font-family: Georgia, 'Times New Roman', serif; font-size: 1.9rem; color: var(--vcolor); }}
 .verdict .text {{ font-size: 1.15rem; color: {IVORY}; }}
 
 /* ---------- FLYGTEMA ---------- */
@@ -139,7 +139,7 @@ h4 {{ font-size: 1.45rem !important; color: {CHAMPAGNE} !important; }}
 .route .dot {{ width: 11px; height: 11px; border-radius: 50%; border: 2px solid {GOLD};
     background: {NAVY}; margin-top: 6px; }}
 .route .dot.done {{ background: {GOLD}; }}
-.route .code {{ font-size: .72rem; letter-spacing: 2px; color: {MUTED}; margin-top: .45rem; }}
+.route .code {{ font-size: .65rem; letter-spacing: 2px; color: {MUTED}; margin-top: .45rem; }}
 .route .code.now {{ color: {GOLD}; font-weight: 700; }}
 .route .leg {{ flex: 1; border-top: 2px dashed rgba(201,165,76,.35); margin-top: 11px; }}
 .route .leg.done {{ border-top: 2px solid {GOLD}; }}
@@ -148,23 +148,23 @@ h4 {{ font-size: 1.45rem !important; color: {CHAMPAGNE} !important; }}
 .bp {{ display: flex; border-radius: 12px; overflow: hidden; margin: .4rem 0 1.6rem 0;
     background: linear-gradient(135deg, #12274A, #0B1830); border: 1px solid rgba(201,165,76,.45);
     box-shadow: 0 10px 30px rgba(0,0,0,.35); }}
-.bp-main {{ flex: 3; padding: 1.3rem 1.8rem; }}
-.bp-stub {{ flex: 1.1; padding: 1.3rem 1.5rem; border-left: 2px dashed rgba(201,165,76,.55);
+.bp-main {{ flex: 3; padding: 1rem 1.4rem; }}
+.bp-stub {{ flex: 1.1; padding: 1rem 1.2rem; border-left: 2px dashed rgba(201,165,76,.55);
     background: rgba(201,165,76,.06); display: flex; flex-direction: column; justify-content: space-between; }}
 .bp-top {{ display: flex; justify-content: space-between; align-items: center;
     border-bottom: 1px solid rgba(201,165,76,.3); padding-bottom: .7rem; margin-bottom: 1rem; }}
-.bp-title {{ font-size: .85rem; letter-spacing: 4px; text-transform: uppercase; color: {GOLD}; }}
+.bp-title {{ font-size: .72rem; letter-spacing: 3px; text-transform: uppercase; color: {GOLD}; }}
 .bp-route {{ display: flex; align-items: center; gap: 1.2rem; margin-bottom: 1rem; }}
-.bp-city {{ font-family: Georgia, 'Times New Roman', serif; font-size: 2.2rem; color: {IVORY}; line-height: 1; }}
-.bp-city small {{ display: block; font-family: 'Segoe UI', Arial, sans-serif; font-size: .75rem;
-    letter-spacing: 2px; text-transform: uppercase; color: {MUTED}; margin-top: .35rem; }}
+.bp-city {{ font-family: Georgia, 'Times New Roman', serif; font-size: 1.6rem; color: {IVORY}; line-height: 1; }}
+.bp-city small {{ display: block; font-family: 'Segoe UI', Arial, sans-serif; font-size: .65rem;
+    letter-spacing: 1.5px; text-transform: uppercase; color: {MUTED}; margin-top: .3rem; }}
 .bp-path {{ flex: 1; display: flex; align-items: center; gap: .5rem; }}
 .bp-path span {{ flex: 1; border-top: 2px dashed rgba(201,165,76,.5); }}
 .bp-grid {{ display: grid; grid-template-columns: repeat(4, 1fr); gap: .9rem 1.2rem; }}
-.bp-field .k {{ font-size: .72rem; letter-spacing: 2px; text-transform: uppercase; color: {MUTED}; }}
-.bp-field .v {{ font-size: 1.15rem; color: {IVORY}; font-weight: 600; }}
-.bp-big {{ font-family: Georgia, 'Times New Roman', serif; font-size: 2.3rem; line-height: 1.1; }}
-.bp-field .v.bp-big {{ font-size: 2.3rem; font-weight: 400; }}
+.bp-field .k {{ font-size: .65rem; letter-spacing: 1.5px; text-transform: uppercase; color: {MUTED}; }}
+.bp-field .v {{ font-size: .95rem; color: {IVORY}; font-weight: 600; }}
+.bp-big {{ font-family: Georgia, 'Times New Roman', serif; font-size: 1.7rem; line-height: 1.1; }}
+.bp-field .v.bp-big {{ font-size: 1.7rem; font-weight: 400; }}
 .barcode {{ height: 46px; margin-top: .8rem; opacity: .8;
     background: repeating-linear-gradient(90deg, {IVORY} 0 2px, transparent 2px 4px, {IVORY} 4px 5px,
                 transparent 5px 9px, {IVORY} 9px 12px, transparent 12px 14px); }}
@@ -177,13 +177,13 @@ h4 {{ font-size: 1.45rem !important; color: {CHAMPAGNE} !important; }}
 # Samma stil på alla diagram: genomskinlig bakgrund, ljus text, större typsnitt
 import plotly.io as pio
 pio.templates["lyx"] = go.layout.Template(layout=dict(
-    font=dict(family="Segoe UI, Arial, Helvetica, sans-serif", size=16, color=IVORY),
-    title=dict(font=dict(family="Georgia, Times New Roman, serif", size=24, color=CHAMPAGNE)),
+    font=dict(family="Segoe UI, Arial, Helvetica, sans-serif", size=13, color=IVORY),
+    title=dict(font=dict(family="Georgia, Times New Roman, serif", size=18, color=CHAMPAGNE)),
     paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
     xaxis=dict(gridcolor="rgba(255,255,255,.08)", zerolinecolor="rgba(255,255,255,.15)"),
     yaxis=dict(gridcolor="rgba(255,255,255,.08)", zerolinecolor="rgba(255,255,255,.15)"),
     colorway=PALETTE + [SLATE],
-    hoverlabel=dict(font=dict(size=14, family="Segoe UI, Arial, sans-serif")),
+    hoverlabel=dict(font=dict(size=13, family="Segoe UI, Arial, sans-serif")),
 ))
 pio.templates.default = "plotly_dark+lyx"
 
@@ -482,7 +482,7 @@ elif page == "Data":
         fig = px.bar(d, x="grupp", y="andel nöjda", title=sv(cat), range_y=[0, 1], text_auto=".0%",
                      color="färg", color_discrete_map={"under": RED, "över": GREEN})
         fig.add_hline(y=avg, line_dash="dot", line_color="gray")   # genomsnittslinje
-        fig.update_traces(textposition="outside", textfont_size=16)   # procent ovanför stapeln
+        fig.update_traces(textposition="outside", textfont_size=13)   # procent ovanför stapeln
         fig.update_yaxes(range=[0, 1.05], tickformat=".0%")
         fig.update_layout(height=360, margin=dict(t=50, b=10), xaxis_title=None,
                           yaxis_title=None, showlegend=False, bargap=0.45)
