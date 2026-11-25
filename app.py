@@ -75,7 +75,9 @@ h4 {{ font-size: 1.15rem !important; color: {CHAMPAGNE} !important; }}
 
 /* Sidans bakgrund med en svag ljusare ton uppifrån */
 .stApp {{ background: radial-gradient(ellipse at top, #0D1B33 0%, {NAVY} 60%); }}
-.block-container {{ padding-top: 2.2rem; max-width: 1350px; }}
+.block-container {{ padding-top: 4.5rem; max-width: 1350px; }}
+/* Streamlits övre list (med "Share") görs genomskinlig så att den inte täcker rubriken */
+[data-testid="stHeader"] {{ background: transparent; }}
 
 /* Menyn till vänster */
 [data-testid="stSidebar"] {{ background: linear-gradient(180deg, #172B4A 0%, #10203A 100%);
