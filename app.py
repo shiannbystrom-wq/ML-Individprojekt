@@ -12,8 +12,9 @@ HUR STARTAR MAN DEN?
     3. En webbläsare öppnas automatiskt (annars gå till http://localhost:8501).
 
 HUR ÄR APPEN UPPBYGGD?
-    Menyn till vänster leder genom åtta sidor i ordning, från "Start" till
-    "Slutsatser". Längst ner på varje sida finns knappar för föregående/nästa sida.
+    Resplanen i menyn till vänster leder genom åtta sidor i ordning, från "Start"
+    till "Slutsatser" – klicka på en hållplats för att flyga dit. Längst ner på
+    varje sida finns knappar för föregående/nästa sida. Appen fungerar även i mobilen.
     Appen tränar ingenting själv – den läser bara de färdiga filerna i models/.
 """
 
@@ -90,6 +91,21 @@ h4 {{ font-size: 1.15rem !important; color: {CHAMPAGNE} !important; }}
           letter-spacing: 1.5px; line-height: 1.1; margin-bottom: .3rem; }}
 .brand-sub {{ font-size: .68rem; letter-spacing: 2px; text-transform: uppercase; color: {MUTED}; }}
 
+/* Resplanen i menyn: en lodrät flygrutt där varje hållplats är en länk */
+.rp {{ position: relative; margin: .2rem 0 .4rem 0; }}
+.rp::before {{ content: ""; position: absolute; left: 17.5px; top: 14px; bottom: 14px;
+    border-left: 2px dashed rgba(201,165,76,.35); }}
+.rp-item {{ position: relative; display: flex; align-items: center; gap: .75rem; padding: .32rem .4rem;
+    border-radius: 6px; text-decoration: none !important; color: {IVORY} !important; font-size: .92rem; }}
+.rp-item:hover {{ background: rgba(201,165,76,.10); }}
+.rp-mark {{ width: 24px; height: 24px; flex: none; display: flex; align-items: center; justify-content: center; }}
+.rp-dot {{ width: 11px; height: 11px; border-radius: 50%; border: 2px solid {GOLD}; background: #13294A; }}
+.rp-dot.done {{ background: {GOLD}; }}
+.rp-item:hover .rp-dot {{ background: {GOLD}; }}
+.rp-code {{ font-size: .72rem; letter-spacing: 2px; color: {MUTED}; width: 2.4rem; }}
+.rp-item.now {{ color: {GOLD} !important; font-weight: 700; }}
+.rp-item.now .rp-code {{ color: {GOLD}; }}
+
 /* Liten guldtext ovanför rubriken ("STEG 02 AV 08") */
 .eyebrow {{ font-size: .75rem; letter-spacing: 2.5px; text-transform: uppercase; color: {GOLD};
             margin-bottom: -.4rem; }}
@@ -137,7 +153,11 @@ h4 {{ font-size: 1.15rem !important; color: {CHAMPAGNE} !important; }}
 
 /* Flygrutt överst på varje sida: en prick per sida, flygplanet visar var du är */
 .route {{ display: flex; align-items: flex-start; margin: .5rem 0 1.8rem 0; }}
-.route .stop {{ display: flex; flex-direction: column; align-items: center; width: 46px; flex: none; }}
+.route .stop {{ display: flex; flex-direction: column; align-items: center; width: 46px; flex: none;
+    text-decoration: none !important; cursor: pointer; }}
+.route .dot {{ transition: transform .15s; }}
+.route a.stop:hover .dot {{ background: {GOLD}; transform: scale(1.35); }}
+.route a.stop:hover .code {{ color: {GOLD}; }}
 .route .dot {{ width: 11px; height: 11px; border-radius: 50%; border: 2px solid {GOLD};
     background: {NAVY}; margin-top: 6px; }}
 .route .dot.done {{ background: {GOLD}; }}
@@ -170,6 +190,36 @@ h4 {{ font-size: 1.15rem !important; color: {CHAMPAGNE} !important; }}
 .barcode {{ height: 46px; margin-top: .8rem; opacity: .8;
     background: repeating-linear-gradient(90deg, {IVORY} 0 2px, transparent 2px 4px, {IVORY} 4px 5px,
                 transparent 5px 9px, {IVORY} 9px 12px, transparent 12px 14px); }}
+
+/* ---------- MOBIL: anpassning för smala skärmar (under 640 px) ---------- */
+@media (max-width: 640px) {{
+    .block-container {{ padding: 3.6rem 1rem 2rem 1rem !important; }}
+    h1 {{ font-size: 1.55rem !important; }}
+    h2 {{ font-size: 1.3rem !important; }}
+    h3 {{ font-size: 1.12rem !important; }}
+    h4 {{ font-size: 1.05rem !important; }}
+    .stApp::before {{ display: none; }}
+    /* Flygrutten under rubriken: mindre hållplatser så att den får plats */
+    .route {{ overflow-x: auto; padding-bottom: .3rem; }}
+    .route .stop {{ width: 34px; }}
+    .route .code {{ font-size: .56rem; letter-spacing: 1px; }}
+    .route .leg {{ min-width: 6px; }}
+    /* Boardingkortet staplas: stubben hamnar under huvuddelen */
+    .bp {{ flex-direction: column; }}
+    .bp-stub {{ border-left: none; border-top: 2px dashed rgba(201,165,76,.55); }}
+    .bp-grid {{ grid-template-columns: repeat(2, 1fr); }}
+    .bp-route {{ gap: .6rem; }}
+    .bp-city {{ font-size: 1.2rem; }}
+    .bp-city small {{ font-size: .55rem; }}
+    .bp-big, .bp-field .v.bp-big {{ font-size: 1.4rem; }}
+    /* Nyckeltalen visas två och två (2 x 2) istället för fyra under varandra */
+    [data-testid="stMetricValue"] {{ font-size: 1.5rem !important; }}
+    [data-testid="stHorizontalBlock"]:has([data-testid="stMetric"]) {{ flex-wrap: wrap !important;
+        flex-direction: row !important; gap: .6rem !important; }}
+    [data-testid="stHorizontalBlock"]:has([data-testid="stMetric"]) > div {{
+        flex: 1 1 calc(50% - .6rem) !important; min-width: calc(50% - .6rem) !important; }}
+    [data-testid="stMetric"] {{ padding: .7rem .8rem; }}
+}}
 
 /* Dölj Streamlits egen meny och sidfot för ett renare intryck */
 #MainMenu, footer {{ visibility: hidden; }}
@@ -303,8 +353,6 @@ imp["rang"] = range(1, len(imp) + 1)
 PAGES = ["Start", "Data", "Variabler", "Modelljämförelse", "Utvärdering",
          "Variabelbetydelse", "Testa en passagerare", "Slutsatser"]
 
-if "page" not in st.session_state:       # första gången: börja på startsidan
-    st.session_state.page = PAGES[0]
 
 
 # ---------- Flygtema: ikon, flygrutt och "flygplatskoder" för sidorna ----------
@@ -320,7 +368,8 @@ CODES = ["STA", "DAT", "VAR", "MOD", "UTV", "BET", "TST", "SLU"]
 
 
 def route_html(current):
-    """Rita flygrutten: fyllda prickar = besökta sidor, flygplanet = sidan du är på nu."""
+    """Rita den klickbara flygrutten: klicka på en hållplats för att gå till den sidan.
+    Fyllda prickar = besökta sidor, flygplanet = sidan du är på nu."""
     parts = []
     for i, code in enumerate(CODES):
         if i == current:
@@ -328,15 +377,41 @@ def route_html(current):
         else:
             marker = f'<div class="dot{" done" if i < current else ""}"></div>'
         cls = "code now" if i == current else "code"
-        parts.append(f'<div class="stop">{marker}<div class="{cls}">{code}</div></div>')
+        # Varje hållplats är en länk till sin sida (title = namnet som visas när man håller musen över)
+        parts.append(f'<a class="stop" href="?p={code}" target="_self" title="{PAGES[i]}">'
+                     f'{marker}<div class="{cls}">{code}</div></a>')
         if i < len(CODES) - 1:
             parts.append(f'<div class="leg{" done" if i < current else ""}"></div>')
     return f'<div class="route">{"".join(parts)}</div>'
 
 
+# Vilken sida som visas styrs av adressen, t.ex. ...streamlit.app/?p=DAT
+# (då kan resplanen bestå av vanliga länkar, och webbläsarens bakåtknapp fungerar)
+code_now = st.query_params.get("p", "STA")
+if code_now not in CODES:
+    code_now = "STA"
+page = PAGES[CODES.index(code_now)]
+step = PAGES.index(page)
+
+
 def go_to(page):
-    """Byt sida (används av knapparna)."""
-    st.session_state.page = page
+    """Byt sida (används av knapparna längst ner)."""
+    st.query_params["p"] = CODES[PAGES.index(page)]
+
+
+def resplan_html(current):
+    """Resplanen i menyn: varje sida är en klickbar hållplats.
+    Flygplanet visar sidan du är på, fyllda prickar = sidor du redan passerat."""
+    items = []
+    for i, (code, name) in enumerate(zip(CODES, PAGES)):
+        if i == current:
+            mark = plane_svg(22, GOLD, 180)          # planet pekar nedåt längs rutten
+        else:
+            mark = f'<span class="rp-dot{" done" if i < current else ""}"></span>'
+        cls = "rp-item now" if i == current else "rp-item"
+        items.append(f'<a class="{cls}" href="?p={code}" target="_self">'
+                     f'<span class="rp-mark">{mark}</span><span class="rp-code">{code}</span>{name}</a>')
+    return f'<div class="rp">{"".join(items)}</div>'
 
 
 with st.sidebar:
@@ -345,10 +420,9 @@ with st.sidebar:
                 '<div class="brand">Passenger<br>Insights</div></div>'
                 '<div class="brand-sub">Nöjdhetsanalys · Maskininlärning</div>', unsafe_allow_html=True)
     st.markdown('<hr class="gold-rule">', unsafe_allow_html=True)
-    # Sidorna numreras: "01   Start", "02   Data" ...
+    # Resplanen: en hållplats per sida, klicka för att byta sida
     st.caption("RESPLAN")
-    st.radio("Gå till", PAGES, key="page", label_visibility="collapsed",
-             format_func=lambda p: f"{CODES[PAGES.index(p)]}  ·  {p}")
+    st.markdown(resplan_html(step), unsafe_allow_html=True)   # klickbar resplan med flygplan
     st.divider()
     # Litet "facit" som alltid syns i menyn
     st.caption("Bästa modell")
@@ -358,8 +432,6 @@ with st.sidebar:
     st.caption("Kaggle: Airline Passenger Satisfaction · "
                f"{meta['n_train'] + meta['n_test']:,} passagerare".replace(",", " "))
 
-page = st.session_state.page
-step = PAGES.index(page)
 
 
 def header(title, intro):
