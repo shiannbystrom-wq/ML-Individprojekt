@@ -29,7 +29,7 @@ Viktigast för nöjdheten är wifi ombord, resetyp, kundtyp och online boarding.
 - `.streamlit/config.toml` – färgtema för appen
 
 ## Köra projektet
-1. Installera paketen (Python 3.11 eller senare):
+1. Installera paketen (Python 3.12 eller senare):
    ```
    pip install -r requirements.txt
    ```
